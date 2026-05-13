@@ -5,6 +5,7 @@ edition = "2024"
 description = "List file sizes under a directory with category breakdown and optional image dimensions"
 readme = "README.md"
 license = "MIT"
+repository = "https://github.com/w2moon/gssize"
 categories = ["command-line-utilities"]
 
 [dependencies]
