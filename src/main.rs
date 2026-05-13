@@ -55,8 +55,8 @@ enum AppError {
 #[command(name = "gssize", about = "List file sizes under a directory with category totals and optional image dimensions.")]
 struct Cli {
     /// Root directory to scan (recursively)
-    #[arg(short, long)]
-    input: PathBuf,
+    #[arg(value_name = "DIR")]
+    path: PathBuf,
 
     /// Follow symbolic links when walking the tree
     #[arg(long, default_value_t = false)]
@@ -82,7 +82,7 @@ fn main() -> Result<(), AppError> {
 }
 
 fn run(cli: &Cli, lang: UiLang) -> Result<(), AppError> {
-    let input = fs::canonicalize(&cli.input).map_err(|_| AppError::InputDir(cli.input.clone()))?;
+    let input = fs::canonicalize(&cli.path).map_err(|_| AppError::InputDir(cli.path.clone()))?;
     if !input.is_dir() {
         return Err(AppError::InputDir(input));
     }

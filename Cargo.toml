@@ -1,6 +1,6 @@
 [package]
 name = "gssize"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "List file sizes under a directory with category breakdown and optional image dimensions"
 readme = "README.md"

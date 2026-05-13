@@ -17,17 +17,17 @@ The release profile matches a small static-binary style (`opt-level = "z"`, LTO,
 ## Usage
 
 ```sh
-gssize --input <DIR>
-gssize -i <DIR> --max-files 20
+gssize <DIR>
+gssize ./my-project --max-files 20
 ```
 
-| Flag | Description |
+| Argument / flag | Description |
 |------|-------------|
-| `-i`, `--input` | Root directory to scan (required). |
+| `<DIR>` | Root directory to scan (required positional). |
 | `--max-files` | Max rows in the **global** table and in **each** of the five category tables (default `15`). `0` skips the global table only; category tables then list **all** files in that category (still sorted by size). |
 | `--follow-symlinks` | Follow symlinks while walking (default: off). |
 
-Paths in tables are **relative to `--input`**. Sizes use **binary** KiB / MiB / GiB (1024). Percentages: **of total** in the summary; per file, **of global total** and **of that file’s category total**.
+Paths in tables are **relative to the root directory argument**. Sizes use **binary** KiB / MiB / GiB (1024). Percentages: **of total** in the summary; per file, **of global total** and **of that file’s category total**.
 
 ## Image dimensions
 
